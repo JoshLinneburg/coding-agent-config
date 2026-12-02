@@ -44,7 +44,16 @@ Preview either install without changing files:
 ```
 
 By default, the installer only replaces managed files and moves existing
-versions into `~/.assistant-config-backups/<target>-<timestamp>/`.
+versions into `~/.assistant-config-backups/<target>-<timestamp>-<pid>/`.
+Skills are installed individually, preserving third-party, synced, and system
+skills. Upgrades back up this repo's old `ship`, `worktree`, `review`, and
+`checkpoint` directories. The branch review now lives under `josh-test`, and
+the planning snapshot is `planning-checkpoint`.
+
+Use `./install.sh codex --skills-only` or `./install.sh claude --skills-only`
+to install just the skills and their workflow resources. If you maintain your
+own instructions or hooks, update custom review calls to `josh-test` and
+planning snapshot calls to `planning-checkpoint`.
 
 For a clean target directory:
 
@@ -85,12 +94,9 @@ verbatim from Claude. They use Codex skill metadata, `$skill-name` invocation
 language, optional `agents/openai.yaml` UI metadata, and avoid Claude-only
 dynamic prompt syntax.
 
-The installer copies Codex skill directories one at a time so existing
-system-managed skills under `~/.codex/skills/.system` are preserved.
-
 ## Skills
 
-Both providers include the same workflow concepts:
+Both providers expose the same managed skill names. Invoke them as `/name` in Claude Code and `$name` in Codex.
 
 ### Context Persistence
 
@@ -98,7 +104,7 @@ Both providers include the same workflow concepts:
 |---|---|
 | `init-planning` | Set up `.planning/` in a project |
 | `load-context` | Resume from branch state, decisions, research, sessions, and lessons |
-| `checkpoint` | Save current branch state |
+| `planning-checkpoint` | Save current branch state |
 | `save-decision` | Record an architectural decision |
 | `log-lesson` | Record a correction as a durable rule |
 | `cleanup-planning` | Review stale state files |
@@ -107,8 +113,7 @@ Both providers include the same workflow concepts:
 
 | Skill | Purpose |
 |---|---|
-| `review` | Branch diff code review |
-| `josh-test` | Alias for the rigorous branch review |
+| `josh-test` | Branch diff code review |
 | `review-project` | Full codebase health check |
 | `test-gap` | Test coverage analysis |
 | `doc-drift` | Documentation staleness check |
@@ -117,8 +122,7 @@ Both providers include the same workflow concepts:
 
 | Skill | Purpose |
 |---|---|
-| `ship` | Verification and PR prep |
-| `worktree` | Parallel workspace setup |
+| `ship-issue` | Take an issue from triage through an open PR with green checks |
 | `status-report` | Cross-branch/worktree dashboard |
 | `spike` | Structured technical investigation |
 
@@ -144,11 +148,11 @@ project-specific rules learned from corrections.
 - Keep provider-specific behavior in provider-specific directories.
 - Do not add runtime files, credentials, sessions, logs, caches, or local
   trust entries to this repo.
-- When updating a Claude skill, decide whether the Codex skill needs a
-  provider-native adaptation rather than a direct copy.
+- Keep the same skill names across providers. Adapt each implementation to
+  the tools its provider offers.
 - Validate Codex skill frontmatter with the local Codex skill validator when
   possible:
 
 ```bash
-uv run --with pyyaml python ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py codex/skills/review
+uv run --with pyyaml python ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py codex/skills/josh-test
 ```

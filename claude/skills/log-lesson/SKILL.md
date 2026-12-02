@@ -5,7 +5,7 @@ description: >
   actionable rule to .planning/lessons.md that prevents the same mistake
   from recurring. Invoke this immediately after any correction — do not
   wait to be asked.
-argument-hint: [what went wrong and the rule to follow]
+argument-hint: "[what went wrong and the rule to follow]"
 disable-model-invocation: false
 user-invocable: true
 allowed-tools: Write, Read, Glob, Bash(date *)

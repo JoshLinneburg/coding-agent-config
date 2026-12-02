@@ -3,7 +3,7 @@ set -eu
 
 usage() {
   cat <<'USAGE'
-Usage: ./install.sh <claude|codex> [--replace] [--dry-run]
+Usage: ./install.sh <claude|codex> [--replace | --skills-only] [--dry-run]
 
 Installs managed assistant configuration files from this repository.
 
@@ -14,7 +14,10 @@ Targets:
           codex/rules/default.rules, and codex/skills into ~/.codex
 
 By default, only managed files are replaced. Existing files are moved into
-~/.assistant-config-backups/<target>-<timestamp>/ first.
+~/.assistant-config-backups/<target>-<timestamp>-<pid>/ first.
+
+--skills-only installs the managed skills and their workflow resources while
+preserving the target's settings, instructions, and rules.
 
 --replace moves the entire target directory into the backup and creates a
 clean target directory. For Codex, this also moves auth, sessions, logs,
@@ -29,7 +32,7 @@ fail() {
 }
 
 repo_root() {
-  CDPATH= cd -- "$(dirname -- "$0")" && pwd
+  CDPATH='' cd -- "$(dirname -- "$0")" && pwd
 }
 
 timestamp() {
@@ -57,7 +60,7 @@ backup_item() {
   target_root=$3
   dry_run=$4
 
-  [ -e "$target_item" ] || return 0
+  [ -e "$target_item" ] || [ -L "$target_item" ] || return 0
 
   rel=${target_item#"$target_root"/}
   backup_item_path="$backup_root/$rel"
@@ -83,11 +86,9 @@ install_managed_item() {
   copy_item "$src" "$dest" "$dry_run"
 }
 
-install_codex_skill_dirs() {
-  src_root=$1
-  target_root=$2
-  backup_root=$3
-  dry_run=$4
+install_skill_dirs() {
+  local src_root=$1 target_root=$2 backup_root=$3 dry_run=$4
+  local skill_dir skill_name
 
   if [ "$dry_run" = "0" ]; then
     mkdir -p "$target_root/skills"
@@ -97,6 +98,22 @@ install_codex_skill_dirs() {
     [ -d "$skill_dir" ] || continue
     skill_name=$(basename -- "$skill_dir")
     install_managed_item "$skill_dir" "$target_root" "skills/$skill_name" "$backup_root" "$dry_run"
+  done
+
+  # Identify our previous skills by their original description. Other installs
+  # may use the same directory names for independent skills.
+  local legacy marker entry
+  for legacy in checkpoint review ship worktree; do
+    case "$legacy" in
+      checkpoint) marker='Save current project state and recent decisions to .planning/' ;;
+      review) marker="Critical code review of the current branch's changes." ;;
+      ship) marker='PR prep and submission. Runs lint, tests, and build.' ;;
+      worktree) marker='Spin up a new git worktree for parallel development.' ;;
+    esac
+    entry="$target_root/skills/$legacy/SKILL.md"
+    if [ -f "$entry" ] && grep -Fq -- "$marker" "$entry"; then
+      backup_item "$target_root/skills/$legacy" "$backup_root" "$target_root" "$dry_run"
+    fi
   done
 }
 
@@ -108,19 +125,24 @@ main() {
 
   replace=0
   dry_run=0
+  skills_only=0
 
   while [ "$#" -gt 0 ]; do
     case "$1" in
       --replace) replace=1 ;;
+      --skills-only) skills_only=1 ;;
       --dry-run) dry_run=1 ;;
       -h|--help) usage; exit 0 ;;
       *) fail "unknown option: $1" ;;
     esac
     shift
   done
+  if [ "$replace" = "1" ] && [ "$skills_only" = "1" ]; then
+    fail "--replace and --skills-only cannot be combined"
+  fi
 
   root=$(repo_root)
-  backup_root="$HOME/.assistant-config-backups/${target_name}-$(timestamp)"
+  backup_root="$HOME/.assistant-config-backups/${target_name}-$(timestamp)-$$"
 
   case "$target_name" in
     claude)
@@ -155,20 +177,27 @@ main() {
 
   case "$target_name" in
     claude)
-      install_managed_item "$src_root/CLAUDE.md" "$target_root" "CLAUDE.md" "$backup_root" "$dry_run"
-      install_managed_item "$src_root/settings.json" "$target_root" "settings.json" "$backup_root" "$dry_run"
-      install_managed_item "$src_root/skills" "$target_root" "skills" "$backup_root" "$dry_run"
+      if [ "$skills_only" = "0" ]; then
+        install_managed_item "$src_root/CLAUDE.md" "$target_root" "CLAUDE.md" "$backup_root" "$dry_run"
+        install_managed_item "$src_root/settings.json" "$target_root" "settings.json" "$backup_root" "$dry_run"
+      fi
+      install_managed_item "$src_root/skills/README.md" "$target_root" "skills/README.md" "$backup_root" "$dry_run"
       if [ -d "$src_root/workflows" ]; then
-        install_managed_item "$src_root/workflows" "$target_root" "workflows" "$backup_root" "$dry_run"
+        for workflow in "$src_root"/workflows/*.js; do
+          [ -f "$workflow" ] || continue
+          install_managed_item "$workflow" "$target_root" "workflows/${workflow##*/}" "$backup_root" "$dry_run"
+        done
       fi
       ;;
     codex)
-      install_managed_item "$src_root/AGENTS.md" "$target_root" "AGENTS.md" "$backup_root" "$dry_run"
-      install_managed_item "$src_root/config.toml" "$target_root" "config.toml" "$backup_root" "$dry_run"
-      install_managed_item "$src_root/rules/default.rules" "$target_root" "rules/default.rules" "$backup_root" "$dry_run"
-      install_codex_skill_dirs "$src_root" "$target_root" "$backup_root" "$dry_run"
+      if [ "$skills_only" = "0" ]; then
+        install_managed_item "$src_root/AGENTS.md" "$target_root" "AGENTS.md" "$backup_root" "$dry_run"
+        install_managed_item "$src_root/config.toml" "$target_root" "config.toml" "$backup_root" "$dry_run"
+        install_managed_item "$src_root/rules/default.rules" "$target_root" "rules/default.rules" "$backup_root" "$dry_run"
+      fi
       ;;
   esac
+  install_skill_dirs "$src_root" "$target_root" "$backup_root" "$dry_run"
 
   if [ "$dry_run" = "1" ]; then
     printf 'dry run complete\n'

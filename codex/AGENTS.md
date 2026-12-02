@@ -71,7 +71,7 @@ This machine uses a `.planning/` directory pattern to preserve important context
 
 These are requirements, not suggestions:
 - Load context at the start of every session when `.planning/` exists. Do not begin work without reading the branch state file, decisions, research, and lessons.
-- Checkpoint proactively when a meaningful decision is made, a dead end is hit, scope is clarified, a bug root cause is found, a complex investigation concludes, or the session is wrapping up.
+- Use `$planning-checkpoint` proactively when a meaningful decision is made, a dead end is hit, scope is clarified, a bug root cause is found, a complex investigation concludes, or the session is wrapping up.
 - Save architectural or design decisions as decision records. Do not only mention them in conversation.
 - Log lessons after user corrections. Record what went wrong and the rule that prevents it recurring.
 - Clean up stale planning files when branch state no longer maps to live branches.

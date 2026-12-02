@@ -1,11 +1,11 @@
 ---
 name: review-project
 description: >
-  Full project health check. Unlike /review (which diffs against main),
+  Full project health check. Unlike /josh-test (which diffs against main),
   this evaluates the entire codebase or a specific module for code quality,
   consistency, and adherence to project standards. Use for periodic health
   checks, onboarding onto an unfamiliar codebase, or after major refactors.
-argument-hint: [optional module or directory to focus on]
+argument-hint: "[optional module or directory to focus on]"
 disable-model-invocation: false
 user-invocable: true
 allowed-tools: Bash(git *), Bash(find *), Bash(wc *), Read, Write, Edit, Glob, Grep, Bash(uv run *), Bash(pnpm *), Bash(npm run *), Agent
@@ -14,7 +14,7 @@ allowed-tools: Bash(git *), Bash(find *), Bash(wc *), Read, Write, Edit, Glob, G
 # Project Review
 
 Perform a thorough health check of the entire project (or a specific
-module). This is a broader evaluation than `/review`, which only looks
+module). This is a broader evaluation than `/josh-test`, which only looks
 at branch changes.
 
 ## Scoping

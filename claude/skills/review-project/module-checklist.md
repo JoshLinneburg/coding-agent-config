@@ -1,7 +1,7 @@
 # Module Review Checklist
 
 For each module or major directory, evaluate against all of the following.
-These mirror the 11 review criteria from `/review`, applied at module scope.
+These mirror the 11 review criteria from `/josh-test`, applied at module scope.
 
 - **Correctness** — Trace logic in key functions. Off-by-one errors,
   unhandled edge cases, race conditions, resource leaks, silent failures.

@@ -61,7 +61,7 @@ This means:
    - `sessions/` - Session summaries (per-branch, gitignored)
 
    ## Usage
-   - `$checkpoint [description]` - Save current state
+   - `$planning-checkpoint [description]` - Save current state
    - `$load-context` - Load state at session start
    - `$save-decision [title]` - Record an architectural decision
 
@@ -104,5 +104,5 @@ This means:
     - They should **commit** `.planning/` to the main branch (the .gitignore
       inside it handles the per-branch files automatically)
     - Existing worktrees will pick up the directory on next merge/rebase
-    - Each branch creates its own state file on first `$checkpoint`
+    - Each branch creates its own state file on first `$planning-checkpoint`
     - Switching branches preserves each branch's state independently

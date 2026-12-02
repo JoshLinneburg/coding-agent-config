@@ -4,7 +4,7 @@ description: >
   Initialize the .planning/ directory structure in the current project.
   Run this once on the main branch, then commit. Worktrees inherit it.
   Branch switching is handled automatically via branch-named state files.
-argument-hint: [optional project description]
+argument-hint: "[optional project description]"
 disable-model-invocation: true
 user-invocable: true
 allowed-tools: Bash(mkdir *), Bash(git *), Write, Read, Glob
@@ -65,7 +65,7 @@ This means:
    - `sessions/` — Session summaries (per-branch, gitignored)
 
    ## Usage
-   - `/checkpoint [description]` — Save current state
+   - `/planning-checkpoint [description]` — Save current state
    - `/load-context` — Load state at session start
    - `/save-decision [title]` — Record an architectural decision
 
@@ -108,5 +108,5 @@ This means:
     - They should **commit** `.planning/` to the main branch (the .gitignore
       inside it handles the per-branch files automatically)
     - Existing worktrees will pick up the directory on next merge/rebase
-    - Each branch creates its own state file on first `/checkpoint`
+    - Each branch creates its own state file on first `/planning-checkpoint`
     - Switching branches preserves each branch's state independently

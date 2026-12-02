@@ -1,6 +1,6 @@
 interface:
   display_name: "Josh Test"
-  short_description: "Alias for a rigorous branch review"
-  default_prompt: "Use $josh-test to run the rigorous review workflow."
+  short_description: "Run critical branch code review"
+  default_prompt: "Use $josh-test to review the current branch changes critically."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

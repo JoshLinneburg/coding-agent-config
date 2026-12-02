@@ -9,6 +9,8 @@
 !codex/
 !codex/**
 !install.sh
+!tests/
+!tests/test_skills.py
 
 # Never track credentials or local state
 .credentials.json

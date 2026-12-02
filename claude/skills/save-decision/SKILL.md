@@ -6,7 +6,7 @@ description: >
   selection, schema design, trade-off resolution, etc. Do not use for trivial
   implementation details. Decision records are tracked in git and shared
   across branches on merge.
-argument-hint: [decision title]
+argument-hint: "[decision title]"
 disable-model-invocation: false
 user-invocable: true
 allowed-tools: Write, Read, Glob, Bash(date *), Bash(git *)

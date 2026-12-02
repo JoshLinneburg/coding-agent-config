@@ -1,6 +1,6 @@
 ---
 name: ship-issue
-description: End-to-end issue pipeline — analyze the problem (via the analyze-issue workflow for non-trivial work), create the GitHub issue if missing, dispatch a worktree-isolated implementation agent, review with josh-test per a scope-tiered rubric, push, open a PR, and watch checks to green. Use when asked to "ship", "knock out", or fully handle one or more issues/problems end-to-end, including batches.
+description: End-to-end issue pipeline — analyze the problem (via the analyze-issue workflow for non-trivial work), create the GitHub issue if missing, dispatch a worktree-isolated implementation agent, review with josh-test per a scope-tiered rubric, push, open a PR, and watch checks to green. Use when asked to take one or more issues or problem statements through implementation and an open PR with green checks.
 ---
 
 # Ship Issue
