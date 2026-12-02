@@ -3,7 +3,7 @@ name: test-gap
 description: >
   Targeted test coverage analysis for the current branch's changes.
   Identifies new or modified functions and code paths that lack test
-  coverage. More focused than $review - laser-targeted at untested code.
+  coverage. More focused than $josh-test - laser-targeted at untested code.
   Optionally writes the missing tests.
 ---
 

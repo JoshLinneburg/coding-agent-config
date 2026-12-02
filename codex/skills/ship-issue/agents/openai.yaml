@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship Issue"
+  short_description: "Take a GitHub issue through implementation and CI"
+  default_prompt: "Use $ship-issue to take this issue through a verified open pull request."

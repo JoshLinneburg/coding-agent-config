@@ -103,7 +103,7 @@ This machine uses a `.planning/` directory pattern to preserve important context
 
 **These are requirements, not suggestions. You MUST use these skills proactively:**
 - **`/load-context`** — Run this at the START of every session when `.planning/` exists. Do not begin work without loading context first.
-- **`/checkpoint [description]`** — Run this proactively when the criteria below are met. Do not wait to be asked. Do not skip this.
+- **`/planning-checkpoint [description]`** — Run this proactively when the criteria below are met. Do not wait to be asked. Do not skip this.
 - **`/save-decision [title]`** — Run this when an architectural or design decision is made. Do not just mention the decision in conversation — persist it.
 - **`/log-lesson [description]`** — Run this after ANY correction from the user. Record what went wrong and the rule that prevents it recurring. Do not just acknowledge the correction — persist it.
 - **`/cleanup-planning`** — Run this when `/load-context` reports stale files.
@@ -119,7 +119,7 @@ Failing to use these skills means context is lost between sessions, which wastes
 - If `.planning/` exists but no state file for the current branch, that branch just hasn't been checkpointed yet. That's normal.
 
 ### When to checkpoint proactively — THIS IS NOT OPTIONAL:
-You MUST invoke /checkpoint on your own when any of these occur. Do not wait for the user to ask. Do not skip this. This is a core part of how this codebase operates:
+You MUST invoke /planning-checkpoint on your own when any of these occur. Do not wait for the user to ask. Do not skip this. This is a core part of how this codebase operates:
 - An architectural or design decision was made or changed
 - A non-obvious trade-off was discussed and a direction was chosen
 - A bug root cause was identified after meaningful investigation
@@ -162,22 +162,9 @@ across both — pick the right home:
 Rule of thumb: if it should travel with the PR, use `.planning/`. If it
 should persist across branches on this machine only, use auto-memory.
 
-## Built-in Slash Command Collisions
+## Branch Review
 
-Claude Code now ships built-in slash commands that overlap with skills in
-this config:
-
-- **`/review`** (built-in) is a PR-style review. The user-defined
-  `/review` skill in this config deliberately shadows it (the user skill
-  takes precedence on name resolution). Use `/josh-test` as an
-  unambiguous alias when the shadowing matters.
-- **`/security-review`** (built-in) overlaps with the "correctness &
-  security" agent inside the user `/review`. Reach for it when only a
-  security pass is wanted.
-- **`/init`** (built-in) generates a project `CLAUDE.md`. Different from
-  `/init-planning` in this config — no collision.
-- **`/loop`**, **`/schedule`**, **`/claude-api`** (built-in) — no
-  collision with skills here. Worth knowing they exist before reinventing.
+Use `/josh-test` for the custom branch review and `/ship-issue` for the issue-to-PR workflow.
 
 ## Tactical
 

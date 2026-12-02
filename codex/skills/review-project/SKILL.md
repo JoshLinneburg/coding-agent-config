@@ -1,7 +1,7 @@
 ---
 name: review-project
 description: >
-  Full project health check. Unlike $review (which diffs against main),
+  Full project health check. Unlike $josh-test (which diffs against main),
   this evaluates the entire codebase or a specific module for code quality,
   consistency, and adherence to project standards. Use for periodic health
   checks, onboarding onto an unfamiliar codebase, or after major refactors.
@@ -10,7 +10,7 @@ description: >
 # Project Review
 
 Perform a thorough health check of the entire project (or a specific
-module). This is a broader evaluation than `$review`, which only looks
+module). This is a broader evaluation than `$josh-test`, which only looks
 at branch changes.
 
 ## Scoping

@@ -5,7 +5,7 @@ description: >
   and other docs against actual code to find outdated instructions, missing
   docs for new features, dead references, and inconsistencies. Run
   periodically or before shipping.
-argument-hint: [optional file or directory to scope]
+argument-hint: "[optional file or directory to scope]"
 disable-model-invocation: false
 user-invocable: true
 context: fork
